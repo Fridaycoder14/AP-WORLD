@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP World History — 3-Hour Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --border: #2a2a2a;
+    --accent: #c8a96e;
+    --accent2: #6e9fc8;
+    --red: #c86e6e;
+    --green: #6ec88a;
+    --text: #e8e4db;
+    --muted: #888;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .header-top h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 28px);
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .badge {
+    background: var(--accent);
+    color: #000;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .timer-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  #timer {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 80px;
+  }
+  #timer.warning { color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .timer-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+  .timer-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .progress-bar {
+    flex: 1;
+    min-width: 120px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 1s linear;
+    width: 100%;
+  }
+
+  /* NAV TABS */
+  .unit-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 14px 20px 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .unit-nav::-webkit-scrollbar { display: none; }
+  .unit-tab {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px 4px 0 0;
+    transition: all 0.15s;
+    position: relative;
+    top: 1px;
+  }
+  .unit-tab:hover { color: var(--text); }
+  .unit-tab.active {
+    background: var(--bg);
+    color: var(--accent);
+    border-color: var(--accent);
+    border-bottom-color: var(--bg);
+  }
+
+  /* MAIN */
+  main { padding: 20px; max-width: 900px; margin: 0 auto; }
+
+  .unit-panel { display: none; }
+  .unit-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  .unit-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .unit-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.3;
+    flex-shrink: 0;
+  }
+  .unit-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .unit-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTIONS */
+  .section { margin-bottom: 20px; }
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* KEY CONCEPTS */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .concept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .concept-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .concept-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .concept-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .concept-card .detail {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .concept-card.expanded .detail { display: block; }
+  .concept-card.expanded { border-color: var(--accent); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 20px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 14px;
+    padding-left: 14px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .tl-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .tl-event { font-size: 13px; color: var(--text); }
+  .tl-detail { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* MUST KNOW */
+  .must-know-grid { display: grid; gap: 8px; }
+  .must-know-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+  }
+  .must-know-item .bullet {
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* EXAM TIPS */
+  .tip-box {
+    background: #1a1500;
+    border: 1px solid #3d3000;
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .tip-box strong {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* QUIZ */
+  .quiz-section { margin-top: 20px; }
+  .quiz-q {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .quiz-q p { font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
+  .quiz-options { display: grid; gap: 6px; }
+  .quiz-opt {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent2); color: var(--accent2); }
+  .quiz-opt.correct { border-color: var(--green); color: var(--green); background: #0d1f12; }
+  .quiz-opt.wrong { border-color: var(--red); color: var(--red); background: #1f0d0d; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    font-size: 12px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    display: none;
+    line-height: 1.4;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: #0d1f12; color: var(--green); border: 1px solid #1a3d20; }
+  .quiz-feedback.wrong-fb { background: #1f0d0d; color: #e8a0a0; border: 1px solid #3d1a1a; }
+
+  /* STUDY PLAN */
+  .study-plan {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .study-plan-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .study-plan-row:last-child { border-bottom: none; }
+  .sp-time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    width: 60px;
+    flex-shrink: 0;
+  }
+  .sp-unit { flex: 1; }
+  .sp-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* THEMES panel */
+  .theme-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .theme-card h4 { color: var(--accent2); margin-bottom: 6px; font-size: 14px; }
+  .theme-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .theme-card ul { margin-top: 6px; padding-left: 16px; }
+  .theme-card ul li { font-size: 12px; color: var(--text); margin-bottom: 3px; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .concepts-grid { grid-template-columns: 1fr; }
+    .unit-num { font-size: 32px; }
+    main { padding: 14px; }
+    header { padding: 16px 14px 12px; }
+    .unit-nav { padding: 10px 14px 0; }
+    .unit-tab { padding: 6px 10px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>AP World History</h1>
+    <span class="badge">3-Hour Sprint</span>
+  </div>
+  <div class="timer-row">
+    <div id="timer">3:00:00</div>
+    <button class="timer-btn" id="start-btn" onclick="toggleTimer()">▶ Start</button>
+    <button class="timer-btn" onclick="resetTimer()">↺ Reset</button>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)" id="pct-label">100% remaining</span>
+  </div>
+</header>
+
+<div class="unit-nav" id="unit-nav">
+  <button class="unit-tab active" onclick="showUnit('plan', this)">📋 Plan</button>
+  <button class="unit-tab" onclick="showUnit('themes', this)">🌐 Themes</button>
+  <button class="unit-tab" onclick="showUnit('u1', this)">U1</button>
+  <button class="unit-tab" onclick="showUnit('u2', this)">U2</button>
+  <button class="unit-tab" onclick="showUnit('u3', this)">U3</button>
+  <button class="unit-tab" onclick="showUnit('u4', this)">U4</button>
+  <button class="unit-tab" onclick="showUnit('u5', this)">U5</button>
+  <button class="unit-tab" onclick="showUnit('u6', this)">U6</button>
+  <button class="unit-tab" onclick="showUnit('u7', this)">U7</button>
+  <button class="unit-tab" onclick="showUnit('u8', this)">U8</button>
+  <button class="unit-tab" onclick="showUnit('u9', this)">U9</button>
+</div>
+
+<main>
+
+<!-- STUDY PLAN -->
+<div class="unit-panel active" id="panel-plan">
+  <div class="unit-header">
+    <div class="unit-num">📋</div>
+    <div class="unit-info">
+      <h2>Your 3-Hour Game Plan</h2>
+      <div class="unit-meta">Follow this schedule · Click units to study · Use the timer</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Recommended Schedule</div>
+    <div class="study-plan">
+      <div class="study-plan-row"><span class="sp-time">0–15m</span><span class="sp-unit">📋 Read this plan + AP Themes overview</span><span class="sp-pct">—</span></div>
+      <div class="study-plan-row"><span class="sp-time">15–30m</span><span class="sp-unit">Unit 1 — The Global Tapestry (1200–1450)</span><span class="sp-pct">8–10%</span></div>
+      <div class="study-plan-row"><span class="sp-time">30–45m</span><span class="sp-unit">Unit 2 — Networks of Exchange (1200–1450)</span><span class="sp-pct">8–10%</span></div>
+      <div class="study-plan-row"><span class="sp-time">45–65m</span><span class="sp-unit">Unit 3 — Land-Based Empires (1450–1750)</span><span class="sp-pct">12–15%</span></div>
+      <div class="study-plan-row"><span class="sp-time">65–85m</span><span class="sp-unit">Unit 4 — Transoceanic Interconnections (1450–1750)</span><span class="sp-pct">12–15%</span></div>
+      <div class="study-plan-row"><span class="sp-time">85–105m</span><span class="sp-unit">Unit 5 — Revolutions (1750–1900)</span><span class="sp-pct">12–15%</span></div>
+      <div class="study-plan-row"><span class="sp-time">105–125m</span><span class="sp-unit">Unit 6 — Consequences of Industrialization (1750–1900)</span><span class="sp-pct">12–15%</span></div>
+      <div class="study-plan-row"><span class="sp-time">125–145m</span><span class="sp-unit">Unit 7 — Global Conflict (1900–Present)</span><span class="sp-pct">8–10%</span></div>
+      <div class="study-plan-row"><span class="sp-time">145–160m</span><span class="sp-unit">Unit 8 — Cold War &amp; Decolonization (1900–Present)</span><span class="sp-pct">8–10%</span></div>
+      <div class="study-plan-row"><span class="sp-time">160–170m</span><span class="sp-unit">Unit 9 — Globalization (1900–Present)</span><span class="sp-pct">8–10%</span></div>
+      <div class="study-plan-row"><span class="sp-time">170–180m</span><span class="sp-unit">⚡ Final review: SAQ + LEQ strategies</span><span class="sp-pct">—</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">How to Use This Guide</div>
+    <div class="must-know-grid">
+      <div class="must-know-item"><span class="bullet">01</span><span>Start the timer above — it counts down 3 hours with a progress bar</span></div>
+      <div class="must-know-item"><span class="bullet">02</span><span>Click each unit tab (U1–U9) to study that unit</span></div>
+      <div class="must-know-item"><span class="bullet">03</span><span>Click concept cards to expand them for details</span></div>
+      <div class="must-know-item"><span class="bullet">04</span><span>Each unit has a mini-quiz — test yourself before moving on</span></div>
+      <div class="must-know-item"><span class="bullet">05</span><span>Units 3–6 get more time — they're highest % on the exam</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Writing Tips (SAQ, LEQ, DBQ)</div>
+    <div class="tip-box"><strong>SAQ</strong>Describe → Explain → Corroborate. Answer ALL parts. Aim for 3–5 sentences each. No intro paragraph needed.</div>
+    <div class="tip-box"><strong>LEQ (Long Essay)</strong>Thesis must make a historically defensible claim AND establish a line of reasoning. Use HAPP: Historical context, Argument, Precise evidence, Complexity bonus at end.</div>
+    <div class="tip-box"><strong>DBQ</strong>Use ALL or all but one document. Group into 2–3 thematic categories. Source at least 3 docs (author, purpose, audience, context). Bring in outside evidence.</div>
+    <div class="tip-box"><strong>Complexity Point</strong>This is often the difference between a 4 and 5. Argue continuity AND change, comparison across regions, or a corroboration/qualification of your thesis.</div>
+  </div>
+</div>
+
+<!-- THEMES -->
+<div class="unit-panel" id="panel-themes">
+  <div class="unit-header">
+    <div class="unit-num">🌐</div>
+    <div class="unit-info">
+      <h2>The 5 AP World Themes (SEEC + G)</h2>
+      <div class="unit-meta">Every essay and MCQ connects to one of these — know them cold</div>
+    </div>
+  </div>
+  <div class="theme-card">
+    <h4>1. Governance (GOV)</h4>
+    <p>How do states form, consolidate power, and collapse? Look for bureaucracy, tribute, conquest, legitimacy.</p>
+    <ul><li>Mongol empire → governance through local leaders</li><li>Absolutism in Europe vs. Mughal administration</li><li>Nationalist movements challenging colonial rule</li></ul>
+  </div>
+  <div class="theme-card">
+    <h4>2. Cultural Developments &amp; Interactions (CDI)</h4>
+    <p>How do belief systems, arts, and science spread and change across cultures?</p>
+    <ul><li>Spread of Islam, Buddhism, Christianity along trade routes</li><li>Syncretism: Afro-Brazilian religions, Sikhism</li><li>Scientific Revolution and Enlightenment ideas</li></ul>
+  </div>
+  <div class="theme-card">
+    <h4>3. Economics &amp; Commerce (ECO)</h4>
+    <p>How do trade networks, labor systems, and economic ideologies shape societies?</p>
+    <ul><li>Silk Roads, Indian Ocean, Trans-Saharan, Atlantic networks</li><li>Coerced labor: slavery, serfdom, mit'a, encomienda</li><li>Mercantilism → capitalism → socialism</li></ul>
+  </div>
+  <div class="theme-card">
+    <h4>4. Social Structures (SIO)</h4>
+    <p>How do gender, class, race, and family shape human experience?</p>
+    <ul><li>Caste systems, gender hierarchies, racial categories</li><li>Effects of trade on social mobility</li><li>Women's roles in patriarchal vs. matrilineal societies</li></ul>
+  </div>
+  <div class="theme-card">
+    <h4>5. Humans &amp; the Environment (ENV)</h4>
+    <p>How do humans adapt to, shape, and suffer from their environments?</p>
+    <ul><li>Black Death demographic collapse → labor shortages → peasant leverage</li><li>Columbian Exchange: crops, disease, animals</li><li>Industrialization and environmental degradation</li></ul>
+  </div>
+</div>
+
+<!-- UNIT 1 -->
+<div class="unit-panel" id="panel-u1">
+  <div class="unit-header">
+    <div class="unit-num">1</div>
+    <div class="unit-info">
+      <h2>The Global Tapestry (1200–1450)</h2>
+      <div class="unit-meta">8–10% of exam · ~15 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Key Concepts (click to expand)</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Song Dynasty China</h4>
+        <p>Agricultural innovations, Neo-Confucianism, merit-based bureaucracy</p>
+        <div class="detail">Champa rice → population growth. Grand Canal expansion. Civil service exams created scholar-gentry class. Buddhism declined; Neo-Confucianism blended Confucian ethics with Buddhist/Daoist ideas. First paper money. Gunpowder weapons.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Dar al-Islam</h4>
+        <p>Islamic states from Iberia to SE Asia, connected by faith and trade</p>
+        <div class="detail">Abbasid Caliphate fell to Mongols (1258) but Islam survived and spread. House of Wisdom in Baghdad preserved Greek texts. Sufism spread Islam via peaceful missionaries. Mali, Swahili city-states, Delhi Sultanate all part of Dar al-Islam.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Mali Empire</h4>
+        <p>West African gold-salt trade; Islam adopted by ruling class</p>
+        <div class="detail">Mansa Musa's 1324 pilgrimage to Mecca demonstrated Mali's wealth. Timbuktu as center of Islamic scholarship. Griots preserved oral history. Gold-salt trade via Trans-Saharan routes. Sundiata Keita founded empire by defeating Sosso Kingdom.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Mongol Empire</h4>
+        <p>Largest contiguous land empire; disrupted AND connected Afro-Eurasia</p>
+        <div class="detail">Chinggis Khan unified steppe nomads. "Pax Mongolica" enabled safe trade across Silk Roads. Destroyed cities (Baghdad 1258) but also adopted local cultures. Yam postal system. Spread Black Death along trade routes. Divided into 4 khanates.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Indian Ocean Trade</h4>
+        <p>Monsoon winds drove maritime commerce from East Africa to SE Asia</p>
+        <div class="detail">Swahili city-states (Kilwa, Mombasa) exported gold, ivory, enslaved people. Arab, Indian, Chinese merchants dominated. Dhow ships used monsoon winds. Spread of Islam to coastal areas. Zheng He's voyages (1405–1433) extended Chinese influence.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>European Feudalism</h4>
+        <p>Decentralized, agricultural, Catholic-dominated society</p>
+        <div class="detail">Manor system: serfs tied to land, lords provided protection. Catholic Church held enormous power (Pope vs. monarchs). Crusades (1095–1291) failed to hold Holy Land but stimulated trade. Black Death (1347) killed 1/3 of Europe → labor scarcity → peasants gained leverage.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Must-Know Facts</div>
+    <div class="must-know-grid">
+      <div class="must-know-item"><span class="bullet">▸</span><span>Champa rice → Song China population boom → urbanization</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Mansa Musa's hajj (1324) showed Mali's wealth; flooded Cairo gold market</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Mongols destroyed Baghdad (1258) — end of Abbasid Caliphate</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Black Death spread via Mongol-connected trade routes</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Aztec (Triple Alliance) and Inca (Tawantinsuyu) empires rose independently in Americas</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q1-1">
+        <p>Which development BEST explains the population growth in Song Dynasty China during this period?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q1-1','The Song military expanded, bringing new agricultural lands under cultivation.')">A) The Song military expanded agricultural lands</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q1-1','The introduction of Champa rice, which allowed two harvests per year, dramatically increased food production.')">B) Introduction of fast-ripening Champa rice</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q1-1','Buddhist monasteries distributed food to the poor, reducing famine.')">C) Buddhist monasteries reduced famine</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q1-1','Paper money eliminated trade barriers between Chinese provinces.')">D) Paper money eliminated trade barriers</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q1-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 2 -->
+<div class="unit-panel" id="panel-u2">
+  <div class="unit-header">
+    <div class="unit-num">2</div>
+    <div class="unit-info">
+      <h2>Networks of Exchange (1200–1450)</h2>
+      <div class="unit-meta">8–10% of exam · ~15 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">The Major Trade Networks</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Silk Roads</h4>
+        <p>Overland routes connecting China to Mediterranean</p>
+        <div class="detail">Carried silk, spices, glassware, paper, gunpowder. Caravanserais (inns) supported travel. Merchants rarely traveled full route — relay trade. Spread of Buddhism, Islam, Christianity. Pax Mongolica made this safer. Black Death traveled this route.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Indian Ocean Network</h4>
+        <p>Maritime routes from East Africa to SE Asia</p>
+        <div class="detail">Used monsoon winds (summer = east, winter = west). Goods: cotton, spices, gold, ivory, porcelain. Spread Islam to Swahili coast and SE Asia. Diasporic merchant communities in port cities. Ibn Battuta traveled across this network.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Trans-Saharan Routes</h4>
+        <p>Camel caravans across Sahara linking W. Africa to N. Africa</p>
+        <div class="detail">Camels (domesticated ~3000 BCE) made Sahara crossable. Traded gold and salt. Spread Islam to Mali, Ghana, Songhai. Timbuktu = major trading and Islamic learning center. Berber merchants dominated.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>The Black Death</h4>
+        <p>Bubonic plague, spread via trade, 1347–1351</p>
+        <div class="detail">Originated in Central Asia; spread via Mongol trade routes and rats on ships. Killed 1/3 of Europe, millions in Middle East and China. Effects: labor scarcity → serfdom weakened in W. Europe; peasant revolts; trauma and religious questioning; art focused on death.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Key Travelers &amp; Connectors</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Marco Polo (1271–1295)</div>
+        <div class="tl-event">Venetian traveler to Kublai Khan's court</div>
+        <div class="tl-detail">Wrote accounts that sparked European interest in Asian goods</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Ibn Battuta (1304–1368/9)</div>
+        <div class="tl-event">Muslim traveler from Morocco; visited 44 modern countries</div>
+        <div class="tl-detail">Traveled across Dar al-Islam; recorded diverse Muslim societies</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Zheng He (1405–1433)</div>
+        <div class="tl-event">Chinese admiral; 7 voyages across Indian Ocean</div>
+        <div class="tl-detail">Projected Ming power; collected tribute; did NOT establish colonies</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q2-1">
+        <p>The Pax Mongolica's MOST significant effect on Afro-Eurasian trade was:</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q2-1','The Mongols replaced Arab merchants with Chinese merchants on the Silk Roads.')">A) Replacing Arab merchants with Chinese merchants</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q2-1','Unified Mongol rule across Central Asia provided security that allowed long-distance trade and cultural exchange to flourish.')">B) Unified rule provided security for long-distance exchange</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q2-1','The Mongols converted to Islam, unifying all trade under Islamic law.')">C) Mongol conversion to Islam unified trade</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q2-1','Mongol taxation eliminated the profit motive for merchants.')">D) Mongol taxation eliminated profit motive</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q2-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 3 -->
+<div class="unit-panel" id="panel-u3">
+  <div class="unit-header">
+    <div class="unit-num">3</div>
+    <div class="unit-info">
+      <h2>Land-Based Empires (1450–1750)</h2>
+      <div class="unit-meta">12–15% of exam · ~20 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">The Gunpowder Empires (HIGH FREQUENCY on exam)</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Ottoman Empire</h4>
+        <p>Muslim empire; conquered Constantinople (1453)</p>
+        <div class="detail">Devshirme system: Christian boys taken, converted, became elite Janissary soldiers or officials. Sultan as caliph — religious + political authority. Suleiman the Magnificent = height of power. Controlled key trade routes. Millet system: non-Muslims governed by own laws. Declined partly due to European sea routes bypassing Ottoman-controlled land routes.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Safavid Empire</h4>
+        <p>Shi'a Muslim empire in Persia (modern Iran)</p>
+        <div class="detail">Conflict with Sunni Ottomans = ongoing wars (Sunni-Shi'a split). Shah Abbas I = greatest ruler; used slave soldiers (ghulam). Persian culture flourished. Capital at Isfahan. Declined due to weak successors and Afghan invasions.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Mughal Empire</h4>
+        <p>Muslim empire in Hindu-majority India</p>
+        <div class="detail">Babur founded (1526). Akbar (r. 1556–1605) = greatest leader; religious tolerance, abolished jizya tax on Hindus, married Hindu princess. Mansabdar system: officials given land grants. Taj Mahal built by Shah Jahan. Aurangzeb reversed tolerance → revolts → decline. Syncretism produced Sikhism.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Qing Dynasty</h4>
+        <p>Manchu rulers of China (1644–1912)</p>
+        <div class="detail">Manchu minority ruled Chinese majority. Kept Chinese bureaucracy and Confucian exams. Expanded territory (largest China ever). Required Han Chinese men to wear queue (braid) as sign of submission. Tributary system: neighbors paid tribute for trade rights. Kangxi and Qianlong = great emperors.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Russian Empire</h4>
+        <p>Expanded across Eurasia under Romanov tsars</p>
+        <div class="detail">Ivan the Terrible = first tsar. Serfdom intensified as empire expanded east. Peter the Great (1682–1725) Westernized Russia, built St. Petersburg, modernized military. Catherine the Great expanded south. Used Cossacks to conquer Siberia. Streltsy (old military) replaced by Western-style army.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">How These Empires Justified Power</div>
+    <div class="must-know-grid">
+      <div class="must-know-item"><span class="bullet">▸</span><span>Divine right / religious authority (Ottoman caliph, European monarchs)</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Military prowess and gunpowder technology</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Bureaucracy and meritocracy (Confucian exams, devshirme)</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Monumental architecture (Taj Mahal, Versailles, Topkapi Palace)</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Patronage of art, literature, and architecture</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q3-1">
+        <p>The Ottoman devshirme system is BEST understood as:</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q3-1','A program to educate Muslim children in Islamic law.')">A) An Islamic education program</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q3-1','A tax collection system imposed on conquered peoples.')">B) A tax collection system</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q3-1','A system of enslaving Christian boys, converting them to Islam, and training them to serve as elite soldiers or administrators loyal to the sultan rather than to noble families.')">C) A method of creating a loyal elite outside the traditional nobility</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q3-1','A trade agreement between Ottoman merchants and Christian kingdoms.')">D) A trade agreement with Christian kingdoms</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q3-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 4 -->
+<div class="unit-panel" id="panel-u4">
+  <div class="unit-header">
+    <div class="unit-num">4</div>
+    <div class="unit-info">
+      <h2>Transoceanic Interconnections (1450–1750)</h2>
+      <div class="unit-meta">12–15% of exam · ~20 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">European Exploration &amp; Colonization</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Columbian Exchange</h4>
+        <p>Transfer of plants, animals, disease between Old/New Worlds</p>
+        <div class="detail">Americas → Europe: maize, potatoes, tomatoes, cacao, tobacco, syphilis. Europe → Americas: wheat, horses, cattle, pigs, smallpox, measles. Impact: European populations grew (new crops). Indigenous populations collapsed (disease). Horses transformed Plains Indian cultures. Sugar/tobacco drove Atlantic slave trade.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Atlantic Slave Trade</h4>
+        <p>Forced migration of ~12.5M Africans to Americas (1500–1900)</p>
+        <div class="detail">Triangle trade: manufactured goods → Africa → enslaved people → Americas → raw materials → Europe. Middle Passage = brutal transatlantic crossing. Plantation system in Americas. African rulers participated in capturing and selling rivals. Diaspora created Afro-Caribbean and Afro-Brazilian cultures. Devastating demographic effect on West Africa.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Spanish Empire</h4>
+        <p>Conquered Aztec (1521) and Inca (1532) empires</p>
+        <div class="detail">Encomienda system: Spanish given indigenous laborers. Mit'a: forced labor in silver mines (Potosí). Missionaries spread Catholicism. Casta system: racial hierarchy (peninsulares, criollos, mestizos, indios, enslaved Africans). Silver from Americas flooded global economy → inflation in Europe and China.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Portuguese Empire</h4>
+        <p>First European sea empire; controlled Indian Ocean trade</p>
+        <div class="detail">Vasco da Gama reached India (1498). Established fortified trading posts (feitorias) rather than large colonies. Controlled spice trade, disrupting Muslim and Venetian monopolies. Brazil colonized for sugar. Jesuit missionaries in Asia and Americas.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Joint-Stock Companies</h4>
+        <p>New financial instruments to fund exploration</p>
+        <div class="detail">Spread risk among investors. Dutch East India Company (VOC) = first multinational corporation. British East India Company controlled India. Mercantilism: colonies supply raw materials, buy finished goods, enrich the mother country. Bullionism: accumulate gold and silver.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Key Dates</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">1492</div><div class="tl-event">Columbus reaches Caribbean</div></div>
+      <div class="tl-item"><div class="tl-date">1494</div><div class="tl-event">Treaty of Tordesillas divides New World</div></div>
+      <div class="tl-item"><div class="tl-date">1498</div><div class="tl-event">Da Gama reaches India</div></div>
+      <div class="tl-item"><div class="tl-date">1521</div><div class="tl-event">Cortés defeats Aztec Empire</div></div>
+      <div class="tl-item"><div class="tl-date">1532</div><div class="tl-event">Pizarro defeats Inca Empire</div></div>
+      <div class="tl-item"><div class="tl-date">1602</div><div class="tl-event">Dutch East India Company (VOC) founded</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q4-1">
+        <p>The MOST significant long-term consequence of silver mining at Potosí for the global economy was:</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q4-1','Spain became the dominant military power in Asia.')">A) Spain became dominant in Asia</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q4-1','The flood of silver into global markets stimulated trade but also caused inflation across Europe and increased demand in China, where silver was needed to pay taxes.')">B) Silver influx drove global price inflation and fueled trade with China</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q4-1','Indigenous populations recovered quickly due to new food sources.')">C) Indigenous populations recovered quickly</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q4-1','The Atlantic slave trade ended as silver replaced enslaved labor.')">D) Atlantic slave trade ended</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q4-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 5 -->
+<div class="unit-panel" id="panel-u5">
+  <div class="unit-header">
+    <div class="unit-num">5</div>
+    <div class="unit-info">
+      <h2>Revolutions (1750–1900)</h2>
+      <div class="unit-meta">12–15% of exam · ~20 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">The Age of Revolutions</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>American Revolution (1776)</h4>
+        <p>Colonies break from Britain; Enlightenment ideals in practice</p>
+        <div class="detail">Enlightenment ideas: Locke (natural rights), Montesquieu (separation of powers). "No taxation without representation." Declaration of Independence (1776). Created republic — influenced French and Latin American revolutions. Limited: slavery maintained, women excluded.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>French Revolution (1789)</h4>
+        <p>Overthrew monarchy; spread revolutionary ideals across Europe</p>
+        <div class="detail">Causes: Enlightenment ideas, debt from American Revolution, poor harvests. Estates-General → National Assembly → "Liberty, Equality, Fraternity." Radical phase: Reign of Terror. Napoleon spread and then suppressed revolutionary ideals. Abolished feudalism. Triggered reaction across Europe.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Haitian Revolution (1791–1804)</h4>
+        <p>Only SUCCESSFUL slave revolution; first Black republic</p>
+        <div class="detail">Toussaint Louverture led enslaved people against French colonizers. Inspired by French revolutionary ideals. France abolished slavery (1794) to gain support → Napoleon restored it (1802). Haiti declared independence (1804). Scared other slave societies; France demanded reparations until 1947.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Latin American Independence</h4>
+        <p>Criollo-led revolts against Spanish/Portuguese rule</p>
+        <div class="detail">Simón Bolívar (Gran Colombia, Venezuela, Bolivia), José de San Martín (Argentina, Chile). Inspired by American and French revolutions. Led by criollos (European-descended, born in Americas) frustrated by Iberian-born rule. Most countries independent by 1826. Social hierarchies largely maintained — indigenous and enslaved people not liberated.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Enlightenment Ideas to Know</div>
+    <div class="must-know-grid">
+      <div class="must-know-item"><span class="bullet">▸</span><span><strong>Locke:</strong> Natural rights (life, liberty, property); government by consent</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span><strong>Rousseau:</strong> Social contract; popular sovereignty</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span><strong>Voltaire:</strong> Religious tolerance; free speech</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span><strong>Wollstonecraft:</strong> Argued Enlightenment rights must include women</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q5-1">
+        <p>The Haitian Revolution was MOST significant for world history because it:</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q5-1','Established a constitutional monarchy that protected individual rights.')">A) Established a constitutional monarchy</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q5-1','Led France to immediately abolish slavery in all its colonies.')">B) Led France to immediately abolish slavery everywhere</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q5-1','Demonstrated that enslaved people could successfully overthrow colonizers and establish an independent state, challenging the foundations of both slavery and colonialism worldwide.')">C) Proved enslaved people could defeat European powers and gain independence</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q5-1','Inspired Napoleon to spread revolutionary ideals throughout Europe.')">D) Inspired Napoleon to spread revolutionary ideals</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q5-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 6 -->
+<div class="unit-panel" id="panel-u6">
+  <div class="unit-header">
+    <div class="unit-num">6</div>
+    <div class="unit-info">
+      <h2>Consequences of Industrialization (1750–1900)</h2>
+      <div class="unit-meta">12–15% of exam · ~20 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Industrial Revolution &amp; Its Global Effects</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Why Britain First?</h4>
+        <p>Coal, colonies, capital, and favorable geography</p>
+        <div class="detail">Island → merchant navy. Coal deposits near rivers/ports. Enclosure movement pushed peasants to cities → labor supply. Colonial markets for finished goods + raw materials. Limited monarchy → property rights. Navigation Acts → accumulated capital.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>New Imperialism (1870–1914)</h4>
+        <p>European powers scrambled for colonies in Africa and Asia</p>
+        <div class="detail">Motives: raw materials, markets, Social Darwinism ("White Man's Burden"), nationalism. Berlin Conference (1884): Europeans divided Africa without African input. Methods: direct rule (French) vs. indirect rule (British). Resistance: Zulu Wars, Sepoy Mutiny (1857), Boxer Rebellion (1900).</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Responses to Imperialism</h4>
+        <p>Colonized peoples adapted, resisted, and reformed</p>
+        <div class="detail">Japan: Meiji Restoration (1868) — industrialized to resist colonization; "civilization and enlightenment." Ottoman Tanzimat reforms. Egypt under Muhammad Ali modernized. Indian National Congress (1885). Ethiopia defeated Italy at Battle of Adwa (1896).</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Coerced &amp; Free Labor</h4>
+        <p>Shift from slavery to other forms of coerced labor</p>
+        <div class="detail">Abolition of slavery: Britain (1833), US (1865), Brazil (1888). BUT: indentured servitude replaced slavery (Indians to Caribbean/Fiji, Chinese to Americas). Sharecropping in US South. Congo Free State: Belgian forced rubber labor. Debt peonage in Latin America.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Social Effects of Industrialization</h4>
+        <p>New classes, urban problems, reform movements</p>
+        <div class="detail">Factory system: child labor, 12-16 hr days, dangerous conditions. Rise of middle class (bourgeoisie). Urbanization: disease, overcrowding. Labor movements → unions, socialism, Marxism (Communist Manifesto, 1848). Women entered workforce → early feminism. Suffrage movement (Seneca Falls, 1848).</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Key Comparisons for Essays</div>
+    <div class="must-know-grid">
+      <div class="must-know-item"><span class="bullet">▸</span><span>Japan (Meiji) vs. China (Qing): Japan successfully industrialized; China resisted and weakened</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>British indirect rule vs. French direct rule in Africa</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Slavery → indentured servitude: coercion continued, form changed</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Capitalism (Smith) vs. Socialism (Marx): debate over industrial economy</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q6-1">
+        <p>Japan's Meiji Restoration (1868) is BEST seen as an example of:</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q6-1','Successful resistance to Western imperialism through traditional military methods.')">A) Resistance using traditional military methods</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q6-1','A deliberate program of selective Westernization — adopting Western technology and institutions while preserving Japanese cultural identity — to prevent colonization.')">B) Selective Westernization to prevent colonization</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q6-1','A peasant revolution against the feudal samurai class.')">C) A peasant revolution against feudalism</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q6-1','European-style colonization of neighboring Asian nations.')">D) Japanese colonization of Asian neighbors</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q6-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 7 -->
+<div class="unit-panel" id="panel-u7">
+  <div class="unit-header">
+    <div class="unit-num">7</div>
+    <div class="unit-info">
+      <h2>Global Conflict (1900–Present)</h2>
+      <div class="unit-meta">8–10% of exam · ~15 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">The World Wars</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>World War I (1914–1918)</h4>
+        <p>MAIN causes: Militarism, Alliance systems, Imperialism, Nationalism</p>
+        <div class="detail">Assassination of Franz Ferdinand → chain reaction. Trench warfare. New weapons: machine guns, poison gas, tanks, airplanes. US entered 1917. Ottoman, Austro-Hungarian, Russian, German empires collapsed. Treaty of Versailles humiliated Germany → seeds of WWII. League of Nations (US didn't join).</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>World War II (1939–1945)</h4>
+        <p>Global conflict; Holocaust; nuclear weapons</p>
+        <div class="detail">Causes: Great Depression, rise of fascism (Mussolini, Hitler), Japanese expansion, appeasement failure. Holocaust: 6M Jews, millions of others. Pacific theater: US island-hopping; atomic bombs on Hiroshima/Nagasaki. Results: UN created, US and USSR became superpowers, decolonization accelerated.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Between the Wars</h4>
+        <p>Great Depression and rise of totalitarianism</p>
+        <div class="detail">Great Depression (1929): global economic collapse → radicalism. Fascism: Mussolini (Italy), Hitler (Germany), military government (Japan). Stalin's USSR: Five-Year Plans, gulags, collectivization (millions died). Weimar Republic failure → Nazi rise.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Must-Know WWII Facts</div>
+    <div class="must-know-grid">
+      <div class="must-know-item"><span class="bullet">▸</span><span>Holocaust: systematic genocide of 6M Jews + 5M others by Nazi Germany</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Atomic bombs on Hiroshima (Aug 6) and Nagasaki (Aug 9), 1945</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Nuremberg Trials established precedent for crimes against humanity</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Colonies that fought for European powers demanded independence after</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q7-1">
+        <p>Which factor MOST directly explains why the Treaty of Versailles contributed to the rise of Nazism in Germany?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q7-1','The treaty required Germany to adopt a democratic government against the will of its people.')">A) Germany was forced to adopt democracy</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q7-1','The war guilt clause, massive reparations, and territorial losses created economic hardship and national humiliation that extremists like Hitler exploited.')">B) War guilt, reparations, and territory loss created humiliation and economic crisis</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q7-1','The Allies occupied Berlin and installed a puppet government.')">C) The Allies occupied Berlin</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q7-1','The treaty banned Germany from developing any military technology.')">D) Germany was banned from all military technology</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q7-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 8 -->
+<div class="unit-panel" id="panel-u8">
+  <div class="unit-header">
+    <div class="unit-num">8</div>
+    <div class="unit-info">
+      <h2>Cold War &amp; Decolonization (1900–Present)</h2>
+      <div class="unit-meta">8–10% of exam · ~15 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Key Concepts</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Cold War (1947–1991)</h4>
+        <p>US vs. USSR ideological conflict; proxy wars; arms race</p>
+        <div class="detail">US: capitalism, democracy. USSR: communism. Containment policy (Truman Doctrine). NATO vs. Warsaw Pact. Korean War (1950–53), Vietnam War, Cuban Missile Crisis (1962 — closest to nuclear war). Space Race. Berlin Wall (1961–1989). Non-Aligned Movement: many new nations refused to choose sides.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Decolonization</h4>
+        <p>African and Asian nations gained independence 1945–1975</p>
+        <div class="detail">Causes: WWII weakened European powers; colonized peoples demanded rights they fought for. India (1947): Gandhi's nonviolent resistance. Vietnam: Ho Chi Minh fought French then US. Algeria: bloody war vs. France. Africa: most gained independence 1957–1975. Cold War complicated decolonization (superpowers backed different factions).</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Chinese Communist Revolution</h4>
+        <p>Mao Zedong's Communist Party defeats Nationalists, 1949</p>
+        <div class="detail">Civil war: Mao's Communists vs. Chiang Kai-shek's Nationalists (fled to Taiwan). Great Leap Forward (1958–62): forced collectivization → 30-45M deaths. Cultural Revolution (1966–76): eliminated "bourgeois" elements; destroyed tradition. Opened to US under Nixon (1972). Deng Xiaoping: market reforms after Mao.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>End of the Cold War</h4>
+        <p>USSR collapsed 1991; US emerged as sole superpower</p>
+        <div class="detail">Gorbachev: glasnost (openness) and perestroika (restructuring). Berlin Wall fell (1989). Soviet republics declared independence. Warsaw Pact dissolved. Germany reunified. Challenges: ethnic conflicts (Yugoslavia, Rwanda genocide 1994), new terrorism.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Decolonization Methods</div>
+    <div class="must-know-grid">
+      <div class="must-know-item"><span class="bullet">▸</span><span><strong>Nonviolent:</strong> Gandhi in India (Salt March, civil disobedience), Nkrumah in Ghana</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span><strong>Armed struggle:</strong> Algeria (FLN vs. France), Angola, Mozambique, Vietnam</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span><strong>Negotiated transfer:</strong> Most British African colonies</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span><strong>Challenges after independence:</strong> Arbitrary colonial borders → ethnic conflict (Nigeria, Rwanda)</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q8-1">
+        <p>The Non-Aligned Movement of the Cold War era is BEST understood as:</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q8-1','A military alliance of nations that refused to develop nuclear weapons.')">A) A military anti-nuclear alliance</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q8-1','An effort by newly decolonized nations to maintain sovereignty and pursue their own interests without choosing sides in the US-Soviet rivalry.')">B) Newly independent nations asserting sovereignty apart from superpower blocs</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q8-1','A communist bloc led by China to counter Soviet influence.')">C) A Chinese-led communist alternative to the USSR</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q8-1','A UN peacekeeping initiative to prevent proxy wars.')">D) A UN peacekeeping initiative</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q8-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 9 -->
+<div class="unit-panel" id="panel-u9">
+  <div class="unit-header">
+    <div class="unit-num">9</div>
+    <div class="unit-info">
+      <h2>Globalization (1900–Present)</h2>
+      <div class="unit-meta">8–10% of exam · ~10 minutes to study</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Key Concepts</div>
+    <div class="concepts-grid">
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Economic Globalization</h4>
+        <p>Accelerating global trade, finance, and production</p>
+        <div class="detail">Multinational corporations (MNCs) shifted production to low-wage countries. IMF and World Bank: loans to developing countries with conditions (structural adjustment). WTO: free trade agreements. Outsourcing and global supply chains. "Asian Tigers" (South Korea, Taiwan, Singapore, Hong Kong) industrialized rapidly.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Technology &amp; Communication</h4>
+        <p>Green Revolution, internet, social media transformed society</p>
+        <div class="detail">Green Revolution: new crop varieties (Norman Borlaug) → food production surged → prevented predicted famines. Internet: accelerated globalization, enabled protest movements (Arab Spring). Social media and misinformation. Global culture: American music/film, Bollywood, K-pop.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Challenges of Globalization</h4>
+        <p>Inequality, environment, nationalism, disease</p>
+        <div class="detail">Wealth gap: developed vs. developing world, and within nations. Climate change: industrial emissions, deforestation. Resistance: anti-globalization movements, nationalism (Brexit), terrorism. COVID-19 showed global vulnerability. NGOs and IGOs (UN, WHO, World Bank) address global problems.</div>
+      </div>
+      <div class="concept-card" onclick="toggleCard(this)">
+        <h4>Demographic Changes</h4>
+        <p>Population growth, migration, urbanization</p>
+        <div class="detail">World population: 1B (1800) → 8B (2023). Migration: economic migrants, refugees (UNHCR). Urbanization: most of humanity now lives in cities. Demographic transition: as countries develop, birth rates fall. Aging populations in developed world. Youth "bulge" in developing world.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Globalization Controversies (Great for Essay Complexity)</div>
+    <div class="must-know-grid">
+      <div class="must-know-item"><span class="bullet">▸</span><span>Economic growth lifted billions out of poverty (China) BUT increased inequality within nations</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Cultural exchange (positive) vs. cultural homogenization / Americanization (negative)</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Medical advances extended life expectancy globally BUT new diseases spread faster</span></div>
+      <div class="must-know-item"><span class="bullet">▸</span><span>Technology connected the world BUT created new inequalities (digital divide)</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Quick Quiz</div>
+    <div class="quiz-section">
+      <div class="quiz-q" id="q9-1">
+        <p>The "Green Revolution" of the mid-20th century PRIMARILY addressed which global challenge?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="answer(this,'wrong','q9-1','Environmental degradation caused by industrial pollution.')">A) Industrial pollution</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q9-1','The spread of communism in rural Asia and Latin America.')">B) The spread of communism in rural areas</button>
+          <button class="quiz-opt" onclick="answer(this,'correct','q9-1','Widespread famine risk in developing nations, through new high-yield crop varieties, irrigation, and fertilizers that dramatically increased agricultural output.')">C) Famine risk in developing nations through high-yield agriculture</button>
+          <button class="quiz-opt" onclick="answer(this,'wrong','q9-1','Deforestation caused by the expansion of colonial plantations.')">D) Deforestation from colonial plantations</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q9-1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+  // TIMER
+  let totalSeconds = 3 * 3600;
+  const totalStart = totalSeconds;
+  let timerInterval = null;
+  let running = false;
+
+  function formatTime(s) {
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+  }
+
+  function updateTimer() {
+    const el = document.getElementById('timer');
+    const fill = document.getElementById('progress-fill');
+    const pct = document.getElementById('pct-label');
+    el.textContent = formatTime(totalSeconds);
+    const rem = Math.round((totalSeconds / totalStart) * 100);
+    fill.style.width = rem + '%';
+    pct.textContent = rem + '% remaining';
+    if (totalSeconds <= 300) {
+      el.classList.add('warning');
+    } else {
+      el.classList.remove('warning');
+    }
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      running = false;
+      el.textContent = "TIME'S UP";
+    }
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('start-btn');
+    if (running) {
+      clearInterval(timerInterval);
+      running = false;
+      btn.textContent = '▶ Resume';
+    } else {
+      running = true;
+      btn.textContent = '⏸ Pause';
+      timerInterval = setInterval(function() {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          updateTimer();
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    running = false;
+    totalSeconds = totalStart;
+    document.getElementById('start-btn').textContent = '▶ Start';
+    updateTimer();
+  }
+
+  // UNIT NAV
+  function showUnit(id, tabEl) {
+    document.querySelectorAll('.unit-panel').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    document.querySelectorAll('.unit-tab').forEach(function(t) {
+      t.classList.remove('active');
+    });
+    document.getElementById('panel-' + id).classList.add('active');
+    tabEl.classList.add('active');
+  }
+
+  // CONCEPT CARDS
+  function toggleCard(card) {
+    card.classList.toggle('expanded');
+  }
+
+  // QUIZ
+  function answer(btn, result, qid, explanation) {
+    var q = document.getElementById(qid);
+    if (q.dataset.answered) return;
+    q.dataset.answered = 'true';
+    var opts = q.querySelectorAll('.quiz-opt');
+    opts.forEach(function(o) { o.disabled = true; });
+    var fb = document.getElementById('fb-' + qid);
+    if (result === 'correct') {
+      btn.classList.add('correct');
+      fb.className = 'quiz-feedback show correct-fb';
+      fb.textContent = '✓ Correct! ' + explanation;
+    } else {
+      btn.classList.add('wrong');
+      fb.className = 'quiz-feedback show wrong-fb';
+      fb.textContent = '✗ Not quite. ' + explanation;
+      // Highlight the correct answer
+      opts.forEach(function(o) {
+        if (o.getAttribute('onclick') && o.getAttribute('onclick').indexOf("'correct'") !== -1) {
+          o.classList.add('correct');
+        }
+      });
+    }
+  }
+
+  updateTimer();
+</script>
+
+</body>
+</html>
